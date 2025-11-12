@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كورس الفرونت-إند | Front-End Course</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #7e57c2;
+            --primary-dark: #5e35b1;
+            --secondary: #26c6da;
+            --accent: #ff7043;
+            --dark: #121212;
+            --dark-light: #1e1e1e;
+            --dark-lighter: #2d2d2d;
+            --text: #e0e0e0;
+            --text-light: #b0b0b0;
+            --success: #66bb6a;
+            --warning: #ffa726;
+            --danger: #ef5350;
+        }
+        * {margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;}
+        body {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        .container {max-width: 1200px; margin: 0 auto; padding: 0 20px;}
+        /* خلفية متحركة */
+        .bg-animation {position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;}
+        .bg-circle {position: absolute; border-radius: 50%; background: rgba(126, 87, 194, 0.1); animation: float 15s infinite ease-in-out;}
+        .bg-circle:nth-child(1){width: 300px; height: 300px; top: 10%; left: 5%;}
+        .bg-circle:nth-child(2){width: 200px; height: 200px; top: 60%; left: 80%; animation-delay: 3s;}
+        .bg-circle:nth-child(3){width: 250px; height: 250px; top: 30%; left: 70%; animation-delay: 6s;}
+        .bg-circle:nth-child(4){width: 180px; height: 180px; top: 80%; left: 10%; animation-delay: 9s;}
+        @keyframes float {
+            0%,100%{transform:translateY(0) translateX(0);}
+            25%{transform:translateY(-20px) translateX(10px);}
+            50%{transform:translateY(10px) translateX(-10px);}
+            75%{transform:translateY(-10px) translateX(-20px);}
+        }
+        header {padding:30px 0;text-align:center;animation:fadeInDown 1s ease-out;}
+        .logo {display:inline-flex;align-items:center;gap:15px;margin-bottom:20px;}
+        .logo-icon {font-size:2.5rem;color:var(--primary);animation:pulse 2s infinite;}
+        h1 {font-size:2.8rem;background:linear-gradient(to right,var(--primary),var(--secondary));-webkit-background-clip:text;color:transparent;margin-bottom:10px;}
+        .subtitle {font-size:1.2rem;color:var(--text-light);max-width:600px;margin:0 auto;}
+        .main-content {display:flex;flex-wrap:wrap;gap:30px;margin:40px 0;}
+        .card {flex:1;min-width:300px;background:rgba(30,30,30,0.7);backdrop-filter:blur(10px);border-radius:20px;padding:30px;box-shadow:0 10px 30px rgba(0,0,0,0.3);border:1px solid rgba(126,87,194,0.2);transition:all 0.3s ease;animation:fadeInUp 1s ease-out;}
+        .card:hover {transform:translateY(-10px);box-shadow:0 15px 35px rgba(0,0,0,0.4);border-color:rgba(126,87,194,0.4);}
+        .section-title {color:var(--primary);margin-bottom:25px;padding-bottom:15px;border-bottom:2px solid var(--dark-lighter);display:flex;align-items:center;gap:10px;font-size:1.5rem;}
+        .section-title i {color:var(--secondary);}
+        label {display:block;margin-bottom:8px;font-weight:600;color:var(--text-light);}
+        input {width:100%;padding:15px;background:var(--dark-lighter);border:1px solid rgba(126,87,194,0.3);border-radius:10px;font-size:1rem;color:var(--text);transition:all 0.3s;}
+        input:focus {border-color:var(--primary);outline:none;box-shadow:0 0 0 3px rgba(126,87,194,0.2);}
+        .btn {background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:white;border:none;padding:15px 25px;border-radius:10px;font-size:1rem;font-weight:600;cursor:pointer;transition:all 0.3s;width:100%;display:flex;justify-content:center;align-items:center;gap:10px;}
+        .btn:hover {transform:translateY(-3px);box-shadow:0 7px 15px rgba(126,87,194,0.4);}
+        .success-message,.error-message {padding:15px;border-radius:10px;margin-top:20px;text-align:center;display:none;}
+        .success-message {background:linear-gradient(135deg,var(--success),#4caf50);color:white;}
+        .error-message {background:linear-gradient(135deg,var(--danger),#e53935);color:white;}
+        .rules-list {list-style:none;}
+        .rules-list li {padding:15px 0;border-bottom:1px solid var(--dark-lighter);display:flex;align-items:flex-start;gap:15px;transition:all 0.3s;}
+        .rules-list li:hover {transform:translateX(5px);}
+        .rule-icon {color:var(--accent);font-size:1.3rem;flex-shrink:0;margin-top:3px;}
+        .student-info {background:rgba(30,30,30,0.7);backdrop-filter:blur(10px);border-radius:20px;padding:30px;margin-top:30px;border:1px solid rgba(126,87,194,0.2);box-shadow:0 10px 30px rgba(0,0,0,0.3);display:none;animation:fadeIn 1s ease-out;}
+        .welcome-message {color:var(--primary);font-size:1.8rem;margin-bottom:25px;text-align:center;display:flex;align-items:center;justify-content:center;gap:15px;}
+        .info-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;margin-bottom:25px;}
+        .info-item {padding:15px;background:var(--dark-lighter);border-radius:12px;border-left:4px solid var(--primary);}
+        .info-label {font-weight:600;color:var(--secondary);display:block;margin-bottom:5px;}
+        .experience-bar {height:20px;background:var(--dark);border-radius:10px;margin-top:8px;overflow:hidden;}
+        .experience-fill {height:100%;border-radius:10px;text-align:center;color:white;font-size:0.8rem;line-height:20px;transition:width 1.5s ease-in-out;width:0%;}
+        .course-confirmation {background:var(--dark-lighter);padding:20px;border-radius:12px;border-left:4px solid var(--success);margin-top:20px;}
+        .premium-footer {background:linear-gradient(135deg,var(--dark-light)0%,var(--dark)100%);padding:40px 0 20px;margin-top:80px;position:relative;border-top:1px solid rgba(126,87,194,0.3);text-align:center;}
+        .signature {font-size:1.1rem;color:var(--text-light);font-weight:300;letter-spacing:1px;margin-bottom:10px;}
+        .designer-name {font-size:1.3rem;background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;color:transparent;font-weight:600;letter-spacing:1.5px;}
+        @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+        @keyframes fadeInUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+        @keyframes fadeInDown{from{opacity:0;transform:translateY(-30px);}to{opacity:1;transform:translateY(0);}}
+        @keyframes pulse{0%{transform:scale(1);}50%{transform:scale(1.1);}100%{transform:scale(1);}}
+    </style>
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="bg-circle"></div><div class="bg-circle"></div><div class="bg-circle"></div><div class="bg-circle"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-code logo-icon"></i>
+                <h1>Front-End Course</h1>
+            </div>
+            <p class="subtitle">احجزني علشان غيرك عاوزنيي😉😂</p>
+        </header>
+
+        <div class="main-content">
+            <section class="card">
+                <h2 class="section-title"><i class="fas fa-user-check"></i> تسجيل الدخول</h2>
+                <form id="registration-form">
+                    <div class="form-group">
+                        <label for="phone"><i class="fas fa-mobile-alt"></i> رقم الهاتف</label>
+                        <input type="text" id="phone" placeholder="أدخل رقم هاتفك المسجل" required>
+                        <small style="color: var(--text-light); margin-top: 5px; display: block;">
+اكتب رقمك يا حبيب قلبي من غير تجويد   زي كدا      01234567890                </small>
+                    </div>
+                    <button type="submit" class="btn">
+                        <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                    </button>
+                </form>
+
+                <div class="success-message" id="success-message">
+                    <i class="fas fa-check-circle"></i> تم تأكيد حجزك في كورس الفرونت-إند بنجاح!
+                </div>
+
+                <div class="error-message" id="error-message">
+                    <i class="fas fa-exclamation-circle"></i> <span id="error-text">رقم الهاتف غير مسجل</span>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2 class="section-title"><i class="fas fa-clipboard-list"></i> قواعد الكورس</h2>
+                <ul class="rules-list">
+                    <li><span class="rule-icon"><i class="fas fa-clock"></i></span><span>معاد السيشن الساعة 9 آخر معاد للدخول 9:15</span></li>
+                    <li><span class="rule-icon"><i class="fas fa-user-slash"></i></span><span>عدم حضور 2 سيشن متتاليين يعني أنت خارج الكورس</span></li>
+                    <li><span class="rule-icon"><i class="fas fa-tasks"></i></span><span>عدم تسليم التاسك مرتين متتاليتين يعني أنت خارج الكورس</span></li>
+                    <li><span class="rule-icon"><i class="fas fa-users"></i></span><span>احترام زمايلك أهم من احترام instructor</span></li>
+                    <li><span class="rule-icon"><i class="fas fa-smile-wink"></i></span><span>بس مش معني كدا متحترمنيش كدا هنزعل من بعض</span></li>
+                    <li><span class="rule-icon"><i class="fas fa-chalkboard-teacher"></i></span><span>السيشن بيكون جزء منه شرح + جزء تطبيق + في اخر كل سيشن كويز</span></li>
+                    <li><span class="rule-icon"><i class="fas fa-graduation-cap"></i></span><span>بالتوفيق يا بشمهندسين</span></li>
+                </ul>
+            </section>
+        </div>
+
+        <div class="student-info" id="student-info">
+            <h2 class="welcome-message"><i class="fas fa-laugh-beam"></i><span id="welcome-text">مرحباً، [اسم الطالب]!</span></h2>
+            <div class="info-grid">
+                <div class="info-item"><span class="info-label">الاسم:</span><span id="student-name">-</span></div>
+                <div class="info-item"><span class="info-label">رقم الهاتف:</span><span id="student-phone">-</span></div>
+                <div class="info-item"><span class="info-label">البريد الإلكتروني:</span><span id="student-email">-</span></div>
+                <div class="info-item">
+                    <span class="info-label">خبرة الفرونت-إند:</span><span id="student-experience">-</span>
+                    <div class="experience-bar"><div class="experience-fill" id="experience-fill"></div></div>
+                </div>
+            </div>
+            <div class="course-confirmation">
+                <h3 class="section-title"><i class="fas fa-check-double"></i> تأكيد الحجز</h3>
+                <p>تم تأكيد حجزك في كورس الفرونت-إند بنجاح. نتمنى لك رحلة تعلم ممتعة ومفيدة!</p>
+            </div>
+        </div>
+
+        <footer class="premium-footer">
+            <div class="footer-content">
+                <div class="signature">Designed © Developed by</div>
+                <div class="designer-name">Youssef Shaheen</div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const students = [
+            {name:"عاطف احمد عبدالموجود",phone:"01010932141",email:"atefalos200@gmail.com",experience:"0%"},
+            {name:"شهد اسامه فتحي",phone:"01288918192",email:"shahdossama728@gmail.com",experience:"25%"},
+            {name:"عادل سامح عادل",phone:"01119461732",email:"aadelsameh67@gmail.com",experience:"0%"},
+            {name:"Gaber mamdouh gaber",phone:"01274951460",email:"kerlosmamdouh42@gmail.com",experience:"0%"},
+            {name:"ياسين هاني شحاته",phone:"01016224688",email:"lyaseajll@gmail.com",experience:"25%"},
+            {name:"يمني ياسر عبدالعظيم",phone:"01228027101",email:"satvfsg@gmail.com",experience:"50%"},
+            {name:"فاتن عشري السيد",phone:"01114057107",email:"jwy3755@gmail.com",experience:"25%"},
+            {name:"ياسين محمود الشافعي",phone:"01286924065",email:"alshafey13gh@gmail.com",experience:"0%"},
+            {name:"رزق عماد رزق",phone:"01121109388",email:"rizkamad530@gmail.com",experience:"0%"},
+            {name:"محمود سعد سليم",phone:"01143186488",email:"mamhuodsad@gmail.com",experience:"0%"},
+            {name:"عابد سالم احمد",phone:"01055262947",email:"kp984009@gmail.com",experience:"0%"},
+            {name:"احمد وليد عبد المنعم",phone:"01154673479",email:"ahmdwlydbdalmnmmhmwd09@gmail.com",experience:"25%"},
+            {name:"حسام حسن احمد",phone:"01092962952",email:"ho0098df@gmail.com",experience:"0%"},
+            {name:"فارس عادل حامد محمد",phone:"01070359798",email:"fareselsawyelsawy@gmail.com",experience:"0%"},
+            {name:"محمد بهاء محمد",phone:"01025267596",email:"bha77409@gmail.com",experience:"0%"},
+            {name:"اسماء محمود احمد",phone:"01080230308",email:"asmaamohmud748@gmail.com",experience:"0%"},
+            {name:"عبدالرحمن ياسر محمد قدري",phone:"01032656043",email:"abdalrham3677@gmail.com",experience:"0%"},
+            {name:"Farouk ramadan alsafty",phone:"01063160198",email:"faroukalsafty2@gmail.com",experience:"0%"},
+            {name:"عبد الرحمن سيد علي مسعود",phone:"01141056098",email:"sydb87416@gmail.com",experience:"0%"},
+            {name:"بدر عصام رمضان",phone:"01559886594",email:"badre9725@gmail.com",experience:"0%"},
+            {name:"سعيد أحمد سعيد",phone:"01020687057",email:"saeedahmed278205@gmail.com",experience:"0%"},
+            {name:"حسن رشاد راشد",phone:"1151147579",email:"hassanrashad557@gmail.com",experience:"0%"},
+            {name:"أحمد علاء عبد المنعم",phone:"01278203313",email:"yyc8crdxj.78gv@gmail.com",experience:"0%"},
+            {name:"تقي وليد حماد",phone:"01115190178",email:"waliedtoka2@gmail.com",experience:"0%"},
+            {name:"Rania Reda ELsyed",phone:"01145163907",email:"fsidsazlgcgkdkn@gmail.com",experience:"0%"},
+            {name:"علي احمد صادق",phone:"01158527401",email:"la3291925@gmail.com",experience:"0%"},
+            {name:"Bilall Elsayed",phone:"01090893571",email:"bilallelsaa5@gmail.com",experience:"0%"},
+            {name:"احمد سيد رجائي",phone:"01226356533",email:"aannehhh65@gmail.com",experience:"0%"},
+            {name:"افنان ياسر سليم",phone:"01118982521",email:"h7506753@gmail.com",experience:"0%"},
+            {name:"زياد احمد عربي",phone:"01095291251",email:"ziadarabi9010@gmail.com",experience:"0%"},
+            {name:"احمد عزت حسين",phone:"01025130121",email:"azt810659@gmail.com",experience:"0%"},
+            {name:"شيماء فتحي بباوي محمد",phone:"01203768517",email:"shymaafithy62@gmail.com",experience:"50%"},
+            {name:"Rahma Mohammed fathy",phone:"01143182562",email:"rahmamf2006@gmail.com",experience:"0%"},
+            {name:"احمد جلال سعد",phone:"01554738534",email:"ahmdgalal061@gmail.com",experience:"0%"},
+            {name:"shahd sayed youssef",phone:"01147804555",email:"s74572068@gmail.com",experience:"0%"},
+            {name:"أحمد رجب حسين",phone:"01120873291",email:"ar3459116@gmail.com",experience:"0%"},
+            {name:"عمرو سيد احمد",phone:"01278403600",email:"amrside602@gmail.com",experience:"25%"},
+            {name:"مصطفى محمد كامل",phone:"01286990028",email:"lwrdsmwbyl98@gmail.com",experience:"0%"},
+            {name:"احمد حمدي سلامه",phone:"01019714190",email:"ahm2138ed30ham854dy@gmail.com",experience:"25%"},
+            {name:"عمار محمود فتحي عبد التواب",phone:"01032728573",email:"amarmhmob8@gmail.com",experience:"0%"},
+            {name:"ميزاب ياسر عثمان عباس",phone:"+249112925230",email:"mizabyasser2@gmail.com",experience:"0%"},
+            {name:"عثمان محمد عثمان",phone:"01207999403",email:"new641711@gmail.com",experience:"0%"},
+            {name:"Asmaa Mefreh Mostafa",phone:"01044857598",email:"asmaamefreh098@gmail.com",experience:"0%"},
+            {name:"ابراهيم سليمان محمد",phone:"01207878051",email:"slimanebrahim666@gmail.com",experience:"100%"},
+            {name:"نورهان عبدلله ابراهيم سعد",phone:"01126018205",email:"bnwrhan397@gmail.com",experience:"0%"},
+            {name:"ساره حسن شحاته",phone:"01098278375",email:"s.h1492006@gmail.com",experience:"0%"},
+            {name:"Nouran tamer",phone:"01002840766",email:"nouran.sayed2006@gmail.com",experience:"0%"},
+            {name:"ندا طه محمد جابر",phone:"01279248932",email:"sffkglcnfgshakeptu@gmail.com",experience:"0%"},
+            {name:"محمد ابراهيم محمود",phone:"01027453565",email:"moh1362006@gmail.com",experience:"0%"},
+            {name:"احمد سمير عيد",phone:"01554762528",email:"gonimahmed748@gmail.com",experience:"0%"},
+            {name:"احمد حسن اسعد",phone:"01126327664",email:"ahmedjoukrw79@gmail.com",experience:"0%"},
+            {name:"مصطفى سلامه عبد التواب",phone:"01097171788",email:"zizowwemd33@gmail.com",experience:"0%"},
+            {name:"حبيبة نور مبروك",phone:"01148654936",email:"habibanour334@gmail.com",experience:"0%"},
+            {name:"دنيا رزق سعد رزق",phone:"01272962859",email:"doniarezk381@gmail.com",experience:"0%"},
+            {name:"الغرباوي فيصل سيد",phone:"01114920133",email:"gharabawifaisal@gmail.com",experience:"50%"},
+            {name:"احمد مبروك حسني",phone:"01008199254",email:"ahmedmbark016@gmail.com",experience:"25%"},
+            {name:"اسامه اشرف حسن",phone:"01154263680",email:"gdfhgsfhhfdfggf@gmail.com",experience:"0%"},
+            {name:"يس أشرف كمال",phone:"01151172084",email:"yasynashrf491@gmail.com",experience:"0%"},
+            {name:"احمد حسين جمعه",phone:"01109824557",email:"ahmedhusseinahmedhusseinjuma@gmail.com",experience:"0%"}
+        ];
+
+        function cleanPhoneNumber(phone){
+            return phone.replace(/\s+/g,'').replace(/[+\-()]/g,'');
+        }
+
+        function findStudent(phoneInput){
+            const cleanInput = cleanPhoneNumber(phoneInput);
+            let student = students.find(s => cleanPhoneNumber(s.phone) === cleanInput);
+            
+            if(!student){
+                student = students.find(s => cleanPhoneNumber(s.phone).includes(cleanInput));
+            }
+            
+            if(!student && cleanInput.length >= 10){
+                const firstTen = cleanInput.substring(0,10);
+                student = students.find(s => cleanPhoneNumber(s.phone).startsWith(firstTen));
+            }
+            
+            return student;
+        }
+
+        document.getElementById('registration-form').addEventListener('submit', function(e){
+            e.preventDefault();
+            const phoneInput = document.getElementById('phone').value.trim();
+            const student = findStudent(phoneInput);
+            
+            document.getElementById('success-message').style.display = 'none';
+            document.getElementById('error-message').style.display = 'none';
+            document.getElementById('student-info').style.display = 'none';
+            
+            if(student){
+                document.getElementById('welcome-text').textContent = 'مرحباً، ' + student.name + '!';
+                document.getElementById('student-name').textContent = student.name;
+                document.getElementById('student-phone').textContent = student.phone;
+                document.getElementById('student-email').textContent = student.email;
+                document.getElementById('student-experience').textContent = student.experience;
+                
+                const fill = document.getElementById('experience-fill');
+                fill.style.width = '0%';
+                
+                setTimeout(() => {
+                    fill.style.width = student.experience;
+                    fill.textContent = student.experience;
+                    
+                    if(student.experience === "0%") {
+                        fill.style.background = "#e74c3c";
+                    } else if(student.experience === "25%") {
+                        fill.style.background = "#f39c12";
+                    } else if(student.experience === "50%") {
+                        fill.style.background = "#3498db";
+                    } else if(student.experience === "100%") {
+                        fill.style.background = "#2ecc71";
+                    }
+                }, 300);
+                
+                document.getElementById('success-message').style.display = 'block';
+                document.getElementById('student-info').style.display = 'block';
+                
+                setTimeout(() => {
+                    document.getElementById('student-info').scrollIntoView({behavior: 'smooth'});
+                }, 500);
+            } else {
+                document.getElementById('error-text').textContent = 'رقم الهاتف غير مسجل في قاعدة البيانات';
+                document.getElementById('error-message').style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
